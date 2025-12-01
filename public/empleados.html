@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Empleados - Sistema de Gestión de Equipos</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link rel="stylesheet" href="assets/css/empleados.css">
+</head>
+<body>
+    <div class="app-layout">
+      
+        <aside class="sidebar" id="sidebar">
+           <div class="sidebar-header">
+    <h1 id="app-title">SisGestEquipos</h1>
+</div>
+            
+            <nav class="sidebar-nav" id="admin-sidebar-nav">
+    <a href="dashboard.html" class="nav-item">
+        <span class="nav-icon">📊</span> Panel de Control
+    </a>
+    
+    <a href="equipos.html" class="nav-item">
+        <span class="nav-icon">💻</span> Equipos de Clientes
+    </a>
+    <a href="empleados.html" class="nav-item">
+        <span class="nav-icon">👥</span> Técnicos
+    </a>
+    <a href="asignaciones.html" class="nav-item">
+        <span class="nav-icon">📋</span> Asignaciones (Taller)
+    </a>
+    <a href="tickets.html" class="nav-item">
+        <span class="nav-icon">⚠️</span> Tickets de Soporte
+    </a>
+
+    <a href="activos_internos.html" class="nav-item">
+        <span class="nav-icon">🏢</span> Activos Internos (IT)
+    </a>
+    <a href="asignaciones_internas.html" class="nav-item">
+        <span class="nav-icon">📤</span> Préstamos (IT)
+    </a>
+    <a href="historial.html" class="nav-item">
+        <span class="nav-icon">📜</span> Historial (Taller)
+    </a>
+    <a href="reportes.html" class="nav-item">
+        <span class="nav-icon">📄</span> Reportes
+    </a>
+    <a href="configuracion.html" class="nav-item">
+        <span class="nav-icon">⚙️</span> Configuración
+    </a>
+</nav>
+            
+            <div class="sidebar-footer">
+                <button class="btn btn-outline btn-full" onclick="logout()">
+                    <span class="nav-icon">🚪</span>
+                    Cerrar Sesión
+                </button>
+            </div>
+        </aside>
+        
+  
+        <div class="main-content">
+    
+            <header class="header">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                
+                <div class="header-title">
+                    <h1>Gestión de Empleados</h1>
+                </div>
+                
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="Buscar empleados..." class="search-input" id="searchInput">
+                        <span class="search-icon">🔍</span>
+                    </div>
+                    
+                    <button class="notification-btn">
+                        <span class="notification-icon">🔔</span>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    
+                    <div class="user-menu">
+                        <div class="user-avatar">AD</div>
+                        <div class="user-info">
+                            <span class="user-name">Administrador</span>
+                            <span class="user-email">admin@empresa.com</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            
+   
+            <main class="content">
+                <div class="page-header">
+                    <div>
+                        <h1>Gestión de Empleados</h1>
+                        <p>Administra la información de los empleados de la empresa</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="openAddEmployeeModal()">
+                        ➕ Agregar Empleado
+                    </button>
+                </div>
+                
+       
+                <div class="filters-section">
+    <div class="filters-grid">
+        
+        <select id="departmentFilter" class="filter-select">
+            <option value="">Todos los departamentos</option>
+            <option value="Departamento uno">Departamento uno</option>
+            <option value="Departamento dos">Departamento dos</option>
+        </select>
+        
+        <select id="statusFilter" class="filter-select">
+            <option value="">Todos los estados</option>
+            <option value="Activo">Activo</option>
+            <option value="Inactivo">Inactivo</option>
+            <option value="Terminado">Terminado</option>
+        </select>
+        
+        <button class="btn btn-outline" onclick="clearFilters()">
+            🗑️ Limpiar Filtros
+        </button>
+    </div>
+</div>
+                
+               
+                <div class="table-container">
+                    <table class="data-table" id="employeeTable">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Email</th>
+                                <th>Departamento</th>
+                                <th>Cargo</th>
+                                <th>Teléfono</th>
+                                <th>Fecha Ingreso</th>
+                                <th>conexion</th>
+                                <th>Equipos Asignados</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="employeeTableBody">
+
+                        </tbody>
+                    </table>
+                </div>
+                
+              
+                <div class="pagination" id="pagination">
+                  
+                </div>
+            </main>
+        </div>
+    </div>
+    
+<div id="addEmployeeModal" class="modal">
+    <div class="modal-content" style="max-width: 800px;"> <div class="modal-header">
+            <h2>Agregar Nuevo Empleado</h2>
+            <button class="modal-close" onclick="closeAddEmployeeModal()">&times;</button>
+        </div>
+        
+        <form id="addEmployeeForm" class="modal-form">
+            
+            <h3 style="margin-top:0; margin-bottom: 1rem; border-bottom: 1px solid #eee; padding-bottom: 5px;">Datos del Empleado</h3>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="employeeName">Nombre Completo *</label> 
+                    <input type="text" id="employeeName" name="nombre_completo" required placeholder="Nombre y apellido"> 
+                </div>
+                
+                <div class="form-group">
+                    <label for="employeeEmail">Email *</label> 
+                    <input type="email" id="employeeEmail" name="email" required placeholder="email@empresa.com"> 
+                    <small id="emailErrorMsg" style="color: #dc2626; font-size: 0.8rem; display: none;">Este email ya está en uso.</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="employeeDepartment">Departamento *</label> 
+                    <select id="employeeDepartment" name="departamento" required> 
+                        <option value="">Seleccionar departamento</option>
+                        <option value="Departamento uno">Departamento uno</option> 
+                        <option value="Departamento dos">Departamento dos</option> 
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="employeePosition">Cargo *</label> 
+                    <input type="text" id="employeePosition" name="cargo" required placeholder="Ej: Desarrollador Senior"> 
+                </div>
+                
+                <div class="form-group">
+                    <label for="employeePhone">Teléfono</label> 
+                    <input type="tel" id="employeePhone" name="telefono" placeholder="+54 11 1234-5678"> 
+                </div>
+                
+                <div class="form-group">
+                    <label for="employeeStartDate">Fecha de Ingreso *</label> 
+                    <input type="date" id="employeeStartDate" name="fecha_ingreso" required> 
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 1.5rem; margin-bottom: 1rem; border-bottom: 1px solid #eee; padding-bottom: 5px;">Datos de Acceso al Sistema</h3>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="employeeUsername">Nombre de Usuario *</label>
+                    <input type="text" id="employeeUsername" name="username" required placeholder="Ej: j.perez">
+                </div>
+                
+                <div class="form-group">
+                    <label for="employeePassword">Contraseña Temporal *</label>
+                    <input type="password" id="employeePassword" name="password" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="employeeRole">Rol en el Sistema *</label>
+                    <select id="employeeRole" name="role" required>
+                        <option value="">Seleccionar rol</option>
+                        <option value="Usuario">Usuario (Empleado)</option>
+                        <option value="Administrador">Administrador</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="modal-actions"> 
+                <button type="button" class="btn btn-outline" onclick="closeAddEmployeeModal()">
+                    Cancelar
+                </button>
+                <button type="submit" class="btn btn-primary">
+                    Guardar Empleado y Crear Usuario
+                </button> 
+            </div>
+        </form>
+    </div>
+</div>
+   <div id="editEmployeeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Editar Empleado</h2>
+                <button class="modal-close" onclick="closeEditEmployeeModal()">&times;</button>
+            </div>
+            
+            <form id="editEmployeeForm" class="modal-form">
+                
+                <input type="hidden" id="editEmployeeId" name="id_empleado">
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="editEmployeeName">Nombre Completo *</label>
+                        <input type="text" id="editEmployeeName" name="nombre_completo" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editEmployeeEmail">Email *</label>
+                        <input type="email" id="editEmployeeEmail" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editEmployeeDepartment">Departamento *</label>
+                        <select id="editEmployeeDepartment" name="departamento" required>
+                            <option value="Departamento uno">Departamento uno</option>
+                            <option value="Departamento dos">Departamento dos</option>
+                            </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editEmployeePosition">Cargo *</label>
+                        <input type="text" id="editEmployeePosition" name="cargo" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editEmployeePhone">Teléfono</label>
+                        <input type="tel" id="editEmployeePhone" name="telefono">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editEmployeeStartDate">Fecha de Ingreso *</label>
+                        <input type="date" id="editEmployeeStartDate" name="fecha_ingreso" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editEmployeeStatus">Estado</label>
+                        <select id="editEmployeeStatus" name="estado">
+                            <option value="Activo">Activo</option>
+                            <option value="Inactivo">Inactivo</option>
+                            <option value="Terminado">Terminado</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeEditEmployeeModal()">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        Actualizar Empleado
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/empleados.js"></script>  </body>
+

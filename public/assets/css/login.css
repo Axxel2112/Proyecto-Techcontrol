@@ -1,0 +1,140 @@
+/* ======================================= */
+/* Estilos para replicar el diseño de la imagen */
+/* ======================================= */
+
+body {
+    background-color: #f8fafc;
+    margin: 0;
+    padding: 0;
+    overflow: hidden; /* <--- Opcional pero efectivo: elimina el scroll del body */
+}
+
+/* 1. Barra de encabezado superior (Banner azul oscuro) */
+.top-header {
+    background-color: #0d2643;
+    color: white;
+    padding: 1.5rem 0;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    /* Asegúrate de que el padding (1.5rem arriba y 1.5rem abajo) + el h1 no causen scroll. */
+    /* El alto total de esta barra es aproximadamente 72px (3rem * 16px/rem + h1 height) */
+}
+
+.top-header h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin: 0;
+    text-shadow: none;
+}
+
+/* 2. Layout principal del formulario (Centrado vertical y horizontal) */
+.login-layout {
+    /* CLAVE: min-height es ahora exactamente la altura restante (100% del viewport - altura del header). */
+    /* Si el header mide 72px, restamos eso. Si usas 'vh' ya no necesitas un cálculo fijo. */
+    min-height: calc(100vh - 72px); /* Usaremos 72px como medida aproximada del .top-header */
+    
+    /* Si el top-header tiene 3rem de padding total (1.5 + 1.5), y un h1 de 2.5rem */
+    /* El cálculo más seguro, asumiendo que el body no tiene margen, es usar flex-grow: 1; */
+    /* Pero manteniendo el calc() con el valor conocido del header: */
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem; /* Padding interno para que el card no toque los bordes */
+    
+    /* Si el contenido del formulario excede la altura, el scroll solo ocurrirá dentro de este contenedor (si se aplica overflow: auto, pero mejor que se adapte) */
+}
+
+.login-wrapper {
+    width: 100%;
+    max-width: 400px;
+}
+
+
+/* 3. Estilos de la tarjeta y sus componentes internos */
+.login-card {
+    /* Reutiliza estilos de card de main.css: fondo blanco, borde y sombra */
+    background: white;
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+    border: 1px solid #e5e7eb;
+    overflow: hidden;
+}
+
+.login-card .card-header {
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.login-card .card-header h2 {
+    font-size: 1rem; /* Más compacto que el original */
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 0.25rem;
+}
+
+.login-card .card-header p {
+    color: #6b7280;
+    font-size: 0.75rem; /* Letra más pequeña */
+}
+
+.login-form {
+    padding: 0 1.5rem 1.5rem; /* Padding más compacto */
+}
+
+.form-group label {
+    font-weight: 400; /* Hace las etiquetas menos negritas */
+}
+
+/* Opcional: Ocultar el footer de credenciales si no se quiere mostrar */
+.login-footer {
+    display: none; 
+}
+
+
+/* Estilo para el botón de carga (Mantenido de la versión original) */
+.btn-loading {
+    position: relative;
+    color: transparent !important;
+    pointer-events: none;
+}
+
+.btn-loading::after {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    top: 50%;
+    left: 50%;
+    margin-left: -8px;
+    margin-top: -8px;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    border-top-color: transparent;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .login-container {
+    padding: 0.5rem;
+  }
+
+  .login-header h1 {
+    font-size: 1.75rem;
+  }
+
+  .login-form {
+    padding: 1.5rem;
+  }
+
+  .login-footer {
+    padding: 1rem 1.5rem 1.5rem;
+  }
+}

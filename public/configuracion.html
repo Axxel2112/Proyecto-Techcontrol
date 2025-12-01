@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuración - Sistema de Gestión de Equipos</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link rel="stylesheet" href="assets/css/configuracion.css">
+</head>
+
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+    <h1 id="app-title">SisGestEquipos</h1>
+</div>
+            <nav class="sidebar-nav" id="admin-sidebar-nav">
+    <a href="dashboard.html" class="nav-item">
+        <span class="nav-icon">📊</span> Panel de Control
+    </a>
+    
+    <a href="equipos.html" class="nav-item">
+        <span class="nav-icon">💻</span> Equipos de Clientes
+    </a>
+    <a href="empleados.html" class="nav-item">
+        <span class="nav-icon">👥</span> Técnicos
+    </a>
+    <a href="asignaciones.html" class="nav-item">
+        <span class="nav-icon">📋</span> Asignaciones (Taller)
+    </a>
+    <a href="tickets.html" class="nav-item">
+        <span class="nav-icon">⚠️</span> Tickets de Soporte
+    </a>
+
+    <a href="activos_internos.html" class="nav-item">
+        <span class="nav-icon">🏢</span> Activos Internos (IT)
+    </a>
+    <a href="asignaciones_internas.html" class="nav-item">
+        <span class="nav-icon">📤</span> Préstamos (IT)
+    </a>
+    <a href="historial.html" class="nav-item">
+        <span class="nav-icon">📜</span> Historial (Taller)
+    </a>
+    <a href="reportes.html" class="nav-item">
+        <span class="nav-icon">📄</span> Reportes
+    </a>
+    <a href="configuracion.html" class="nav-item">
+        <span class="nav-icon">⚙️</span> Configuración
+    </a>
+</nav>
+
+            <div class="sidebar-footer">
+                <button class="btn btn-outline btn-full" onclick="logout()">
+                    <span class="nav-icon">🚪</span>
+                    Cerrar Sesión
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <div class="header-title">
+                    <h1>Configuración</h1>
+                </div>
+
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="Buscar..." class="search-input">
+                        <span class="search-icon">🔍</span>
+                    </div>
+
+                    <button class="notification-btn">
+                        <span class="notification-icon">🔔</span>
+                        <span class="notification-badge">3</span>
+                    </button>
+
+                    <div class="user-menu">
+                        <div class="user-avatar">AD</div>
+                        <div class="user-info">
+                            <span class="user-name">Administrador</span>
+                            <span class="user-email">admin@empresa.com</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Configuration Content -->
+            <main class="content">
+                <div class="page-header">
+                    <div>
+                        <h1>Configuración del Sistema</h1>
+                        <p>Administra las configuraciones generales del sistema</p>
+                    </div>
+                </div>
+
+                <!-- Configuration Sections -->
+                <div class="config-sections">
+                    <!-- General Settings -->
+                    <div class="config-card">
+                        <div class="config-header">
+                            <h3>⚙️ Configuración General</h3>
+                            <p>Configuraciones básicas del sistema</p>
+                        </div>
+                        <div class="config-content">
+                            <form id="generalConfigForm">
+    <div class="form-grid">
+        <div class="form-group">
+            <label for="companyName">Nombre de la Empresa</label>
+            <input type="text" id="companyName" name="companyName" placeholder="Ej: TechControl S.A.">
+        </div>
+
+        <div class="form-group">
+            <label for="companyAddress">Dirección Fiscal</label>
+            <input type="text" id="companyAddress" name="direccion_empresa" placeholder="Ej: Av. Corrientes 1234, CABA">
+        </div>
+
+        <div class="form-group">
+            <label for="companyEmail">Email de Contacto</label>
+            <input type="email" id="companyEmail" name="email_empresa" placeholder="admin@empresa.com">
+        </div>
+
+        <div class="form-group">
+            <label for="companyPhone">Teléfono de Contacto</label>
+            <input type="text" id="companyPhone" name="telefono_empresa" placeholder="+54 11 ...">
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+    </div>
+</form>
+                        </div>
+                    </div>
+
+                    <!-- User Management -->
+                    <div class="config-card">
+                        <div class="config-header">
+                            <h3>👤 Gestión de Usuarios</h3>
+                            <p>Administra los usuarios del sistema</p>
+                        </div>
+                        <div class="config-content">
+                            <div class="user-list">
+                                <div class="user-item">
+                                    <div class="user-info">
+                                        <div class="user-avatar">AD</div>
+                                        <div class="user-details">
+                                            <span class="user-name">Administrador</span>
+                                            <span class="user-role">Admin</span>
+                                        </div>
+                                    </div>
+                                    <div class="user-actions">
+                                        <button class="btn btn-outline btn-sm">Editar</button>
+                                    </div>
+                                </div>
+
+                                <div class="user-item">
+                                    <div class="user-info">
+                                        <div class="user-avatar">US</div>
+                                        <div class="user-details">
+                                            <span class="user-name">Usuario</span>
+                                            <span class="user-role">User</span>
+                                        </div>
+                                    </div>
+                                    <div class="user-actions">
+                                        <button class="btn btn-outline btn-sm">Editar</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                    <!-- Backup & Restore -->
+                    <div class="config-card">
+                        <div class="config-header">
+                            <h3>💾 Respaldo y Restauración</h3>
+                            <p>Gestiona los respaldos de datos del sistema</p>
+                        </div>
+                        <div class="config-content">
+                            <div class="backup-actions">
+                                <div class="backup-item">
+                                    <div class="backup-info">
+                                        <h4>Crear Respaldo</h4>
+                                        <p>Genera un archivo de respaldo con todos los datos</p>
+                                    </div>
+                                    <button class="btn btn-primary" onclick="createBackup()">
+                                        📥 Crear Respaldo
+                                    </button>
+                                </div>
+
+                                <div class="backup-item">
+                                    <div class="backup-info">
+                                        <h4>Restaurar Datos</h4>
+                                        <p>Restaura los datos desde un archivo de respaldo</p>
+                                    </div>
+                                    <input type="file" id="restoreFile" accept=".json" style="display: none;"
+                                        onchange="restoreBackup(this)">
+                                    <button class="btn btn-outline"
+                                        onclick="document.getElementById('restoreFile').click()">
+                                        📤 Restaurar
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="backup-history">
+                                <h4>Historial de Respaldos</h4>
+                                <div class="backup-list" id="backupList">
+                                    <!-- Backup history will be populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- System Information -->
+                    <div class="config-card">
+                        <div class="config-header">
+                            <h3>ℹ️ Información del Sistema</h3>
+                            <p>Detalles técnicos y estadísticas del sistema</p>
+                        </div>
+                        <div class="config-content">
+                            <div class="system-info">
+                                <div class="info-item">
+                                    <span class="info-label">Versión del Sistema:</span>
+                                    <span class="info-value">1.0.0</span>
+                                </div>
+
+                                <div class="info-item">
+                                    <span class="info-label">Última Actualización:</span>
+                                    <span class="info-value" id="lastUpdate">-</span>
+                                </div>
+
+                                <div class="info-item">
+                                    <span class="info-label">Total de Equipos:</span>
+                                    <span class="info-value" id="totalEquipments">-</span>
+                                </div>
+
+                                <div class="info-item">
+                                    <span class="info-label">Total de Empleados:</span>
+                                    <span class="info-value" id="totalEmployees">-</span>
+                                </div>
+
+                                <div class="info-item">
+                                    <span class="info-label">Asignaciones Activas:</span>
+                                    <span class="info-value" id="activeAssignments">-</span>
+                                </div>
+
+                                <div class="info-item">
+                                    <span class="info-label">Espacio de Almacenamiento:</span>
+                                    <span class="info-value" id="storageUsed">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="config-card">
+        <div class="config-header">
+            <h3>🛡️ Auditoría de Seguridad</h3>
+            <p>Registro de actividades administrativas y cambios en el sistema.</p>
+        </div>
+        <div class="config-content">
+            <div class="table-container" style="max-height: 300px; overflow-y: auto;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Fecha/Hora</th>
+                            <th>Usuario</th>
+                            <th>Acción Realizada</th>
+                        </tr>
+                    </thead>
+                    <tbody id="auditLogsBody">
+                        <tr><td colspan="3">Cargando registros...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Add User Modal -->
+   <div id="addUserModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Agregar Usuario</h2>
+                <button class="modal-close" onclick="closeAddUserModal()">&times;</button>
+            </div>
+
+            <form id="addUserForm" class="modal-form">
+                
+                <input type="hidden" id="editUserId" name="editUserId"> 
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="newUsername">Nombre de Usuario *</label>
+                        <input type="text" id="newUsername" name="newUsername" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="newUserEmail">Email *</label>
+                        <input type="email" id="newUserEmail" name="newUserEmail" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="newUserPassword">Contraseña *</label>
+                        <input type="password" id="newUserPassword" name="newUserPassword" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="newUserRole">Rol *</label>
+                        <select id="newUserRole" name="newUserRole" required>
+                            <option value="">Seleccionar rol</option>
+                            <option value="Administrador">Administrador</option>
+                            <option value="Usuario">Usuario</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeAddUserModal()">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        Crear Usuario
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+                   
+<script src="/socket.io/socket.io.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/configuracion.js"></script>  </body>
+</html>
+</body>
+
+</html>

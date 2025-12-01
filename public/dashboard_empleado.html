@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Control - Sistema de Gestión</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/dashboard_empleado.css">
+    </head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar" id="sidebar">
+          <div class="sidebar-header">
+    <h1 id="app-title">SisGestEquipos</h1>
+</div>
+            <nav class="sidebar-nav">
+                <a href="dashboard_empleado.html" class="nav-item active">
+                    <span class="nav-icon">📊</span> Panel de Control
+                </a>
+                <a href="equipos_empleado.html" class="nav-item">
+                    <span class="nav-icon">💻</span> Mis Equipos
+                </a>
+                <a href="historial_empleado.html" class="nav-item">
+                    <span class="nav-icon">📜</span> Mi Historial
+                </a>
+                <a href="reportes_empleado.html" class="nav-item">
+    <span class="nav-icon">🚀</span> Mi Productividad
+                </a>
+                </a>
+                <a href="configuracion_empleado.html" class="nav-item">
+                    <span class="nav-icon">⚙️</span> Mi Perfil
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="btn btn-outline btn-full" onclick="logout()">
+                    <span class="nav-icon">🚪</span> Cerrar Sesión
+                </button>
+            </div>
+        </aside>
+
+        <div class="main-content">
+            <header class="header">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="header-title">
+                    <h1>Panel de Control</h1>
+                </div>
+                <div class="header-actions">
+                    <div class="user-menu">
+                        <div class="user-avatar">E</div>
+                        <div class="user-info">
+                            <span class="user-name">Empleado</span>
+                            <span class="user-email">empleado@empresa.com</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div id="alert-container-local"></div>
+
+            <main class="content">
+                <div class="page-header">
+                    <h1 id="welcome-message">Bienvenido, ...</h1>
+                    <p>Este es tu resumen personal de equipos.</p>
+                </div>
+                
+                <div class="dashboard-grid-empleado">
+                    
+                    <div class="my-equipment-card">
+                        <div class="card-header">
+                            <h3>Mis Equipos Asignados</h3>
+                            <p>Equipos actualmente bajo tu responsabilidad.</p>
+                        </div>
+                        <div class="card-content" id="my-equipment-list">
+                            <p>Cargando equipos...</p>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-stats">
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-title">Equipos Asignados</span>
+                                <span class="stat-icon">💻</span>
+                            </div>
+                            <div class="stat-value" id="stat-total-equipos">0</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-title">Problemas Reportados</span>
+                                <span class="stat-icon">⚠️</span>
+                            </div>
+                            <div class="stat-value" id="stat-problemas">0</div>
+                        </div>
+
+                        <div class="activity-card">
+                            <div class="card-header">
+                                <h3>Mi Actividad Reciente</h3>
+                            </div>
+                            <div class="activity-list" id="activityList">
+                                <p>Cargando actividad...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div id="reportProblemModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Reportar Problema</h2>
+                <button class="modal-close" onclick="closeReportModal()">&times;</button>
+            </div>
+            <form id="reportProblemForm" class="modal-form">
+                <input type="hidden" id="reportEquipmentId" name="equipmentId">
+                <p>Estás reportando un problema para: <strong id="reportEquipmentName"></strong></p>
+                
+                <div class="form-group full-width">
+                    <label for="reportDescription">Describe el problema *</label>
+                    <textarea id="reportDescription" name="description" rows="4" required placeholder="Ej: La pantalla parpadea, la batería no dura más de 1 hora..."></textarea>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeReportModal()">Cancelar</button>
+                    <button type="submit" id="btnReportSubmit" class="btn btn-danger">Enviar Reporte</button>
+                </div>
+            </form>
+        </div>
+    </div>
+<script src="/socket.io/socket.io.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/dashboard_emple.js"></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+/* History specific styles */
+.timeline-container {
+  background: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+  border: 1px solid #e5e7eb;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.timeline {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background-color: #e5e7eb;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 2rem;
+  padding-left: 2rem;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -0.5rem;
+  top: 0.5rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background-color: white;
+  border: 3px solid #3b82f6;
+  z-index: 1;
+}
+
+.timeline-item.assignment::before {
+  border-color: #22c55e;
+}
+
+.timeline-item.return::before {
+  border-color: #f59e0b;
+}
+
+.timeline-item.maintenance::before {
+  border-color: #ef4444;
+}
+
+.timeline-item.registration::before {
+  border-color: #8b5cf6;
+}
+
+.timeline-content {
+  background-color: #f9fafb;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  border-left: 4px solid #3b82f6;
+}
+
+.timeline-content.assignment {
+  border-left-color: #22c55e;
+}
+
+.timeline-content.return {
+  border-left-color: #f59e0b;
+}
+
+.timeline-content.maintenance {
+  border-left-color: #ef4444;
+}
+
+.timeline-content.registration {
+  border-left-color: #8b5cf6;
+}
+
+.timeline-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.5rem;
+}
+
+.timeline-title {
+  font-weight: 600;
+  color: #1f2937;
+  font-size: 0.875rem;
+}
+
+.timeline-time {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.timeline-description {
+  font-size: 0.875rem;
+  color: #374151;
+  margin-bottom: 0.5rem;
+}
+
+.timeline-details {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.timeline-user {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.timeline-equipment {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .timeline {
+    padding-left: 1.5rem;
+  }
+
+  .timeline-item {
+    padding-left: 1.5rem;
+  }
+
+  .timeline-header {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .timeline-details {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+}

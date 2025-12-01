@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Equipos - Login</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/login.css"> </head>
+<body>
+    
+     <header class="top-header">
+        <h1>TechControl</h1>
+    </header>
+
+
+    <main class="login-layout">
+        <div class="login-wrapper">
+            
+            <div class="login-card">
+                <div class="card-header">
+                    <h2>Iniciar Sesión</h2>
+                    <p>Ingrese sus credenciales para acceder al sistema</p>
+                </div>
+                
+                <form id="loginForm" class="login-form">
+                    <div id="errorAlert" class="alert alert-error hidden">
+                        <span class="alert-icon">⚠️</span>
+                        <span id="errorMessage"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="username">Usuario</label>
+                        <input type="text" id="username" name="username" required placeholder="Ingrese su usuario">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Contraseña</label>
+                        <input type="password" id="password" name="password" required placeholder="Ingrese su contraseña">
+                    </div>
+                    
+                    <button type="submit" id="loginBtn" class="btn btn-primary btn-full">
+                        Iniciar Sesión
+                    </button>
+                </form>
+                
+                <div class="login-footer" style="text-align: center; margin-top: 1.5rem; display: block;">
+                    <a href="#" id="forgotPasswordLink" style="color: #3b82f6; text-decoration: none; font-size: 0.875rem;">
+                        ¿Olvidaste tu contraseña?
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <div id="forgotPasswordModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Recuperar Contraseña</h2>
+                <button class="modal-close" onclick="closeForgotModal()">&times;</button>
+            </div>
+            <form id="forgotPasswordForm" class="modal-form">
+                <p>Ingresa tu email y te enviaremos un enlace para resetear tu contraseña.</p>
+                <div class.form-group full-width" style="margin-top: 1rem;">
+                    <label for="forgotEmail">Email *</label>
+                    <input type="email" id="forgotEmail" name="email" required placeholder="tu-email@empresa.com">
+                </div>
+                <div id="forgotAlert" class="alert alert-info hidden"></div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeForgotModal()">Cancelar</button>
+                    <button type="submit" id="btnSendLink" class="btn btn-primary">Enviar Enlace</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        
+        const forgotModal = document.getElementById('forgotPasswordModal');
+        const forgotLink = document.getElementById('forgotPasswordLink');
+        const forgotForm = document.getElementById('forgotPasswordForm');
+        const btnSendLink = document.getElementById('btnSendLink');
+        const forgotAlert = document.getElementById('forgotAlert');
+
+        forgotLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            forgotModal.classList.add('show');
+        });
+
+        window.closeForgotModal = () => {
+            forgotModal.classList.remove('show');
+            forgotAlert.classList.add('hidden');
+        }
+
+        forgotForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            btnSendLink.disabled = true;
+            btnSendLink.textContent = "Enviando...";
+            forgotAlert.classList.add('hidden');
+
+            const email = document.getElementById('forgotEmail').value;
+
+            try {
+                const response = await fetch('http://localhost:3000/api/auth/forgot-password', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email })
+                });
+                
+                const data = await response.json();
+                forgotAlert.textContent = data.message;
+                forgotAlert.className = 'alert alert-success';
+                forgotAlert.classList.remove('hidden');
+
+            } catch (error) {
+                forgotAlert.textContent = 'Error al conectar con el servidor.';
+                forgotAlert.className = 'alert alert-error';
+                forgotAlert.classList.remove('hidden');
+            } finally {
+                btnSendLink.disabled = false;
+                btnSendLink.textContent = "Enviar Enlace";
+            }
+        });
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const loginForm = document.getElementById('loginForm');
+        const loginBtn = document.getElementById('loginBtn');
+        const errorAlert = document.getElementById('errorAlert');
+        const errorMessage = document.getElementById('errorMessage');
+
+        loginForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            loginBtn.disabled = true;
+            loginBtn.classList.add('btn-loading');
+            loginBtn.textContent = 'Iniciando...';
+            errorAlert.classList.add('hidden');
+     
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+            
+            try {
+                const response = await fetch('http://localhost:3000/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || 'Error de autenticación');
+                }
+
+                localStorage.setItem('token', data.token);
+                localStorage.setItem('currentUser', JSON.stringify(data.user));
+
+                let redirectUrl = 'dashboard.html';
+                if (data.user.role === 'Usuario') { 
+                    redirectUrl = 'dashboard_empleado.html';
+                }
+                
+                window.location.href = redirectUrl;
+
+            } catch (error) {
+                errorMessage.textContent = error.message;
+                errorAlert.classList.remove('hidden');
+                
+                loginBtn.disabled = false;
+                loginBtn.classList.remove('btn-loading');
+                loginBtn.textContent = 'Iniciar Sesión';
+            }
+        });
+    });
+    </script>
+</body>
+</html>

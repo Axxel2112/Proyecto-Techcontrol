@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tickets de Soporte - Sistema de Gestión</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <style>
+        .status-select {
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            border: 1px solid #d1d5db;
+            font-weight: 500;
+        }
+        .status-Abierto { background-color: #fee2e2; color: #991b1b; }
+        .status-En.Proceso { background-color: #fffbeb; color: #d97706; }
+        .status-Resuelto { background-color: #dcfce7; color: #166534; }
+    </style>
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+    <h1 id="app-title">SisGestEquipos</h1>
+</div>
+            <nav class="sidebar-nav" id="admin-sidebar-nav">
+    <a href="dashboard.html" class="nav-item">
+        <span class="nav-icon">📊</span> Panel de Control
+    </a>
+    
+    <a href="equipos.html" class="nav-item">
+        <span class="nav-icon">💻</span> Equipos de Clientes
+    </a>
+    <a href="empleados.html" class="nav-item">
+        <span class="nav-icon">👥</span> Técnicos
+    </a>
+    <a href="asignaciones.html" class="nav-item">
+        <span class="nav-icon">📋</span> Asignaciones (Taller)
+    </a>
+    <a href="tickets.html" class="nav-item">
+        <span class="nav-icon">⚠️</span> Tickets de Soporte
+    </a>
+
+    <a href="activos_internos.html" class="nav-item">
+        <span class="nav-icon">🏢</span> Activos Internos (IT)
+    </a>
+    <a href="asignaciones_internas.html" class="nav-item">
+        <span class="nav-icon">📤</span> Préstamos (IT)
+    </a>
+    <a href="historial.html" class="nav-item">
+        <span class="nav-icon">📜</span> Historial (Taller)
+    </a>
+    <a href="reportes.html" class="nav-item">
+        <span class="nav-icon">📄</span> Reportes
+    </a>
+    <a href="configuracion.html" class="nav-item">
+        <span class="nav-icon">⚙️</span> Configuración
+    </a>
+</nav>
+            <div class="sidebar-footer">
+                <button class="btn btn-outline btn-full" onclick="logout()">
+                    <span class="nav-icon">🚪</span> Cerrar Sesión
+                </button>
+            </div>
+        </aside>
+
+        <div class="main-content">
+            <header class="header">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="header-title">
+                    <h1>Tickets de Soporte</h1>
+                </div>
+                <div class="header-actions">
+                    <div class="user-menu">
+                        <div class="user-avatar">AD</div>
+                        <div class="user-info">
+                            <span class="user-name">Administrador</span>
+                            <span class="user-email">admin@empresa.com</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            
+            <div id="alert-container-local"></div>
+
+            <main class="content">
+                <div class="page-header">
+                    <div>
+                        <h1>Gestión de Tickets de Soporte</h1>
+                        <p>Revisa y resuelve los problemas reportados por los empleados.</p>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table" id="ticketsTable">
+                        <thead>
+                            <tr>
+                                <th>Reportado Por</th>
+                                <th>Equipo</th>
+                                <th>Descripción</th>
+                                <th>Fecha</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ticketsTableBody">
+                            </tbody>
+                    </table>
+                </div>
+            </main>
+        </div>
+    </div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/tickets.js"></script> </body>
+</html>

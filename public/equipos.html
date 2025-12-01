@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equipos de Clientes - Sistema de Gestión</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link rel="stylesheet" href="assets/css/equipos.css">
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+    <h1 id="app-title">SisGestEquipos</h1>
+</div>
+           <nav class="sidebar-nav" id="admin-sidebar-nav">
+    <a href="dashboard.html" class="nav-item">
+        <span class="nav-icon">📊</span> Panel de Control
+    </a>
+    
+    <a href="equipos.html" class="nav-item">
+        <span class="nav-icon">💻</span> Equipos de Clientes
+    </a>
+    <a href="empleados.html" class="nav-item">
+        <span class="nav-icon">👥</span> Técnicos
+    </a>
+    <a href="asignaciones.html" class="nav-item">
+        <span class="nav-icon">📋</span> Asignaciones (Taller)
+    </a>
+    <a href="tickets.html" class="nav-item">
+        <span class="nav-icon">⚠️</span> Tickets de Soporte
+    </a>
+
+    <a href="activos_internos.html" class="nav-item">
+        <span class="nav-icon">🏢</span> Activos Internos (IT)
+    </a>
+    <a href="asignaciones_internas.html" class="nav-item">
+        <span class="nav-icon">📤</span> Préstamos (IT)
+    </a>
+    <a href="historial.html" class="nav-item">
+        <span class="nav-icon">📜</span> Historial (Taller)
+    </a>
+    <a href="reportes.html" class="nav-item">
+        <span class="nav-icon">📄</span> Reportes
+    </a>
+    <a href="configuracion.html" class="nav-item">
+        <span class="nav-icon">⚙️</span> Configuración
+    </a>
+</nav>
+            <div class="sidebar-footer">
+                <button class="btn btn-outline btn-full" onclick="logout()">
+                    <span class="nav-icon">🚪</span> Cerrar Sesión
+                </button>
+            </div>
+        </aside>
+
+        <div class="main-content">
+            <header class="header">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="header-title">
+                    <h1>Equipos de Clientes</h1>
+                </div>
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="Buscar por cliente o N° Serie..." class="search-input" id="searchInput">
+                        <span class="search-icon">🔍</span>
+                    </div>
+                    <button class="notification-btn">
+                        <span class="notification-icon">🔔</span>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <div class="user-menu">
+                        <div class="user-avatar">AD</div>
+                        <div class="user-info">
+                            <span class="user-name">Administrador</span>
+                            <span class="user-email">admin@empresa.com</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            
+            <main class="content">
+                <div class="page-header">
+                    <div>
+                        <h1>Equipos de Clientes</h1>
+                        <p>Administra los equipos de clientes que ingresan para reparación.</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="openAddEquipmentModal()">
+                        ➕ Registrar Ingreso de Equipo
+                    </button>
+                </div>
+                
+                <div class="filters-section">
+                    <div class="filters-grid">
+                        <select id="typeFilter" class="filter-select">
+                            <option value="">Todos los tipos</option>
+                            <option value="Laptop">Laptop</option>
+                            <option value="PC">PC</option>
+                            <option value="Monitor">Monitor</option>
+                            <option value="Impresora">Impresora</option>
+                            <option value="Telefono">Telefono</option>
+                        </select>
+                        <select id="statusFilter" class="filter-select">
+                            <option value="">Todos los estados</option>
+                            <option value="Disponible">Pendiente (Para Asignar)</option>
+                            <option value="Asignado">Asignado (A Técnico)</option>
+                            <option value="Reparación">En Reparación</option>
+                            <option value="Retirado">Retirado (Entregado)</option>
+                        </select>
+                        <button class="btn btn-outline" id="clearFiltersButton" onclick="clearFilters()">
+                            🗑️ Limpiar Filtros
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table class="data-table" id="equipmentTable">
+                        <thead>
+                            <tr>
+                                <th>Cliente</th>
+                                <th>Equipo (Tipo/Marca/Modelo)</th>
+                                <th>N° Serie</th>
+                                <th>Estado</th>
+                                <th>Asignado a (Técnico)</th>
+                                <th>Fecha Ingreso</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="equipmentTableBody">
+                            </tbody>
+                    </table>
+                </div>
+                
+                <div class="pagination" id="pagination">
+                    </div>
+            </main>
+        </div>
+    </div>
+    
+    <div id="addEquipmentModal" class="modal">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-header">
+                <h2>Registrar Ingreso de Equipo</h2>
+                <button class="modal-close" onclick="closeAddEquipmentModal()">&times;</button>
+            </div>
+            
+            <form id="addEquipmentForm" class="modal-form">
+                
+                <h3 style="margin-top:0; margin-bottom: 1rem; border-bottom: 1px solid #eee; padding-bottom: 5px;">Datos del Cliente</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="cliente_nombre">Nombre del Cliente *</label>
+                        <input type="text" id="cliente_nombre" name="cliente_nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cliente_telefono">Teléfono del Cliente</label>
+                        <input type="tel" id="cliente_telefono" name="cliente_telefono">
+                    </div>
+                    <div class="form-group">
+                        <label for="cliente_email">Email del Cliente</label>
+                        <input type="email" id="cliente_email" name="cliente_email">
+                    </div>
+                </div>
+                
+                <h3 style="margin-top: 1.5rem; margin-bottom: 1rem; border-bottom: 1px solid #eee; padding-bottom: 5px;">Datos del Equipo</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="equipmentType">Tipo de Equipo *</label>
+                        <select id="equipmentType" name="type" required>
+                            <option value="">Seleccionar tipo</option>
+                            <option value="Laptop">Laptop</option>
+                            <option value="PC">PC</option>
+                            <option value="Teclado">Teclado</option>
+                            <option value="Mouse">Mouse</option>
+                            <option value="Monitor">Monitor</option>
+                            <option value="Impresora">Impresora</option>
+                            <option value="Telefono">Telefono</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="equipmentBrand">Marca *</label>
+                        <input type="text" id="equipmentBrand" name="brand" required placeholder="Ej: Dell, HP, Apple">
+                    </div>
+                    <div class="form-group">
+                        <label for="equipmentModel">Modelo *</label>
+                        <input type="text" id="equipmentModel" name="model" required placeholder="Ej: XPS 13, MacBook Pro">
+                    </div>
+                    <div class="form-group">
+                        <label for="equipmentSerial">Número de Serie *</label>
+                        <input type="text" id="equipmentSerial" name="serial" required placeholder="Número de serie único">
+                    </div>
+                    <div class="form-group">
+                    </div>
+                    <div class="form-group">
+                        <label for="equipmentPhoto">Foto del Equipo</label>
+                        <input type="file" id="equipmentPhoto" name="photo" accept="image/*">
+                    </div>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label for="equipmentObservations">Observaciones (Falla reportada por el cliente)</label>
+                    <textarea id="equipmentObservations" name="observations" rows="3" placeholder="Ej: El cliente indica que no enciende, pantalla rota..."></textarea>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeAddEquipmentModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Equipo</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div id="editEquipmentModal" class="modal">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-header">
+                <h2>Editar Equipo</h2>
+                <button class="modal-close" onclick="closeEditEquipmentModal()">&times;</button>
+            </div>
+            
+            <form id="editEquipmentForm" class="modal-form">
+                <input type="hidden" id="editEquipmentId" name="id">
+                
+                <h3 style="margin-top:0; margin-bottom: 1rem; border-bottom: 1px solid #eee; padding-bottom: 5px;">Datos del Cliente</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="edit_cliente_nombre">Nombre del Cliente *</label>
+                        <input type="text" id="edit_cliente_nombre" name="cliente_nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit_cliente_telefono">Teléfono del Cliente</label>
+                        <input type="tel" id="edit_cliente_telefono" name="cliente_telefono">
+                    </div>
+                    <div class="form-group">
+                        <label for="edit_cliente_email">Email del Cliente</label>
+                        <input type="email" id="edit_cliente_email" name="cliente_email">
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 1.5rem; margin-bottom: 1rem; border-bottom: 1px solid #eee; padding-bottom: 5px;">Datos del Equipo</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="editEquipmentType">Tipo de Equipo *</label>
+                        <select id="editEquipmentType" name="type" required>
+                            <option value="Laptop">Laptop</option>
+                            <option value="PC">PC</option>
+                            <option value="Teclado">Teclado</option>
+                            <option value="Mouse">Mouse</option>
+                            <option value="Monitor">Monitor</option>
+                            <option value="Impresora">Impresora</option>
+                            <option value="Telefono">Telefono</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editEquipmentBrand">Marca *</label>
+                        <input type="text" id="editEquipmentBrand" name="brand" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editEquipmentModel">Modelo *</label>
+                        <input type="text" id="editEquipmentModel" name="model" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editEquipmentSerial">Número de Serie *</label>
+                        <input type="text" id="editEquipmentSerial" name="serial" required>
+                    </div>
+                    <div class="form-group">
+                    </div>
+                    <div class="form-group">
+                        <label for="editEquipmentPhoto">Foto del Equipo</label>
+                        <input type="file" id="editEquipmentPhoto" name="photo" accept="image/*">
+                    </div>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label for="editEquipmentObservations">Observaciones</label>
+                    <textarea id="editEquipmentObservations" name="observations" rows="3"></textarea>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeEditEquipmentModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Actualizar Equipo</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/equipos.js"></script> </body>
+</html>

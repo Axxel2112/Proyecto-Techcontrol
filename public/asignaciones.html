@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asignaciones - Sistema de Gestión de Equipos</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link rel="stylesheet" href="assets/css/asignaciones.css">
+</head>
+
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+    <h1 id="app-title">SisGestEquipos</h1>
+</div>
+<nav class="sidebar-nav" id="admin-sidebar-nav">
+    <a href="dashboard.html" class="nav-item">
+        <span class="nav-icon">📊</span> Panel de Control
+    </a>
+    
+    <a href="equipos.html" class="nav-item">
+        <span class="nav-icon">💻</span> Equipos de Clientes
+    </a>
+    <a href="empleados.html" class="nav-item">
+        <span class="nav-icon">👥</span> Técnicos
+    </a>
+    <a href="asignaciones.html" class="nav-item">
+        <span class="nav-icon">📋</span> Asignaciones (Taller)
+    </a>
+    <a href="tickets.html" class="nav-item">
+        <span class="nav-icon">⚠️</span> Tickets de Soporte
+    </a>
+
+    <a href="activos_internos.html" class="nav-item">
+        <span class="nav-icon">🏢</span> Activos Internos (IT)
+    </a>
+    <a href="asignaciones_internas.html" class="nav-item">
+        <span class="nav-icon">📤</span> Préstamos (IT)
+    </a>
+    <a href="historial.html" class="nav-item">
+        <span class="nav-icon">📜</span> Historial (Taller)
+    </a>
+    <a href="reportes.html" class="nav-item">
+        <span class="nav-icon">📄</span> Reportes
+    </a>
+    <a href="configuracion.html" class="nav-item">
+        <span class="nav-icon">⚙️</span> Configuración
+    </a>
+</nav>
+            <div class="sidebar-footer">
+                <button class="btn btn-outline btn-full" onclick="logout()">
+                    <span class="nav-icon">🚪</span>
+                    Cerrar Sesión
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <div class="header-title">
+                    <h1>Asignaciones</h1>
+                </div>
+
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="Buscar asignaciones..." class="search-input" id="searchInput">
+                        <span class="search-icon">🔍</span>
+                    </div>
+
+                    <button class="notification-btn">
+                        <span class="notification-icon">🔔</span>
+                        <span class="notification-badge" style="display: none;">0</span>
+                    </button>
+
+                    <div class="user-menu">
+                        <div class="user-avatar">AD</div>
+                        <div class="user-info">
+                            <span class="user-name">Administrador</span>
+                            <span class="user-email">admin@empresa.com</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Assignment Content -->
+            <main class="content">
+                <div class="page-header">
+                    <div>
+                        <h1>Gestión de Asignaciones</h1>
+                        <p>Administra la asignación y devolución de equipos</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="openNewAssignmentModal()">
+                        ➕ Nueva Asignación
+                    </button>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <div class="action-card">
+                        <div class="action-icon">📤</div>
+                        <div class="action-content">
+                            <h3>Asignar Equipo</h3>
+                            <p>Asignar un equipo disponible a un empleado</p>
+                            <button class="btn btn-primary btn-sm" onclick="openAssignModal()">Asignar</button>
+                        </div>
+                    </div>
+
+                    <div class="action-card">
+                        <div class="action-icon">📥</div>
+                        <div class="action-content">
+                            <h3>Devolver Equipo</h3>
+                            <p>Registrar la devolución de un equipo asignado</p>
+                            <button class="btn btn-outline btn-sm" onclick="openReturnModal()">Devolver</button>
+                        </div>
+                    </div>
+
+                    <div class="action-card">
+                        <div class="action-icon">🔄</div>
+                        <div class="action-content">
+                            <h3>Transferir Equipo</h3>
+                            <p>Transferir un equipo de un empleado a otro</p>
+                            <button class="btn btn-outline btn-sm" onclick="openTransferModal()">Transferir</button>
+                        </div>
+                    </div>
+                </div>
+
+              <div class="filters-section">
+    <div class="filters-grid">
+        <select id="statusFilter" class="filter-select">
+            <option value="">Todos los estados</option>
+            <option value="Asignado">Asignado</option>
+            <option value="Devuelto">Devuelto</option>
+        </select>
+
+        <select id="employeeFilter" class="filter-select">
+            <option value="">Todos los empleados</option>
+            </select>
+
+        <select id="equipmentTypeFilter" class="filter-select">
+            <option value="">Todos los tipos</option>
+            </select>
+
+        <button class="btn btn-outline" id="clearFiltersButton">
+            🗑️ Limpiar Filtros
+        </button>
+    </div>
+</div>
+
+               
+                <div class="table-container">
+                    <table class="data-table" id="assignmentTable">
+                        <thead>
+                            <tr>
+                                <th>Equipo</th>
+                                <th>Empleado</th>
+                                <th>Fecha Asignación</th>
+                                <th>Fecha Devolución</th>
+                                <th>Estado</th>
+                                <th>Observaciones</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="assignmentTableBody">
+                
+                        </tbody>
+                    </table>
+                </div>
+
+           
+                <div class="pagination" id="pagination">
+                 
+                </div>
+            </main>
+        </div>
+    </div>
+
+ 
+    <div id="newAssignmentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Nueva Asignación</h2>
+                <button class="modal-close" onclick="closeNewAssignmentModal()">&times;</button>
+            </div>
+
+            <form id="newAssignmentForm" class="modal-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="assignmentEquipment">Equipo *</label>
+                        <select id="assignmentEquipment" name="equipmentId" required>
+                            <option value="">Seleccionar equipo disponible</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="assignmentEmployee">Empleado *</label>
+                        <select id="assignmentEmployee" name="employeeId" required>
+                            <option value="">Seleccionar empleado</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="assignmentObservations">Observaciones</label>
+                        <textarea id="assignmentObservations" name="observations" rows="3"
+                            placeholder="Motivo de la asignación, proyecto, etc."></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeNewAssignmentModal()">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        Asignar Equipo
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+  
+    <div id="returnModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Devolver Equipo</h2>
+                <button class="modal-close" onclick="closeReturnModal()">&times;</button>
+            </div>
+
+            <form id="returnForm" class="modal-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="returnAssignment">Asignación Activa *</label>
+                        <select id="returnAssignment" name="assignmentId" required>
+                            <option value="">Seleccionar asignación a devolver</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="returnCondition">Estado del Equipo *</label>
+                        <select id="returnCondition" name="condition" required>
+                            <option value="">Seleccionar estado</option>
+                            <option value="excelente">Excelente</option>
+                            <option value="bueno">Bueno</option>
+                            <option value="regular">Regular</option>
+                            <option value="dañado">Dañado</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="returnObservations">Observaciones de Devolución</label>
+                        <textarea id="returnObservations" name="observations" rows="3"
+                            placeholder="Estado del equipo, daños, observaciones..."></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeReturnModal()">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        Confirmar Devolución
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="transferModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Transferir Equipo a otro Técnico</h2>
+                <button class="modal-close" onclick="closeTransferModal()">&times;</button>
+            </div>
+            
+            <form id="transferForm" class="modal-form">
+                <div class="form-group">
+                    <label for="transferAssignment">Asignación Activa a Transferir *</label>
+                    <select id="transferAssignment" name="assignmentId" required>
+                        <option value="">Seleccionar asignación activa...</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="transferEmployee">Nuevo Técnico (Destino) *</label>
+                    <select id="transferEmployee" name="newEmployeeId" required>
+                        <option value="">Seleccionar nuevo técnico...</option>
+                    </select>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label for="transferNotes">Notas de Transferencia</label>
+                    <textarea id="transferNotes" name="notas" rows="3"
+                        placeholder="Ej: Se transfiere a Juan para revisión de componente X..."></textarea>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeTransferModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Confirmar Transferencia</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    
+    <div id="assignModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Asignar Equipo</h2>
+                <button class="modal-close" onclick="closeAssignModal()">&times;</button>
+            </div>
+            
+            <form id="assignForm" class="modal-form">
+                <div class="form-grid">
+                    <div class="form-group">
+          <label for="assignEmployee">Empleado *</label>
+          <select id="assignEmployee" name="employeeId" required>
+              <option value="">Seleccionar empleado</option>
+           
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="assignModel">Modelo *</label>
+            <select id="assignModel" name="modelId" required>
+                <option value="">Seleccionar modelo</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="assignDate">Fecha de Registro *</label>
+            <input type="date" id="assignDate" name="registerDate" required>
+        </div>
+        
+        <div class="form-group full-width">
+            <label for="assignObservations">Observaciones</label>
+            <textarea id="assignObservations" name="observations" rows="3"
+            placeholder="Observaciones adicionales sobre el equipo"></textarea>
+        </div>
+      </div>
+      
+      <div class="modal-actions">
+          <button type="button" class="btn btn-outline" onclick="closeAssignModal()">
+              Cancelar
+            </button>
+            <button type="submit" class="btn btn-primary">
+                Asignar Equipo
+            </button>
+        </div>
+    </form>
+</div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/asignaciones.js"></script>  </body>
+</html>
+</body>

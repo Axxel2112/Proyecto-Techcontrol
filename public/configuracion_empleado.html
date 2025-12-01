@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil - Sistema de Gestión</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/dashboard_empleado.css">
+    <link rel="stylesheet" href="assets/css/configuracion_empleado.css">
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar" id="sidebar">
+           <div class="sidebar-header">
+    <h1 id="app-title">SisGestEquipos</h1>
+</div>
+            <nav class="sidebar-nav">
+                <a href="dashboard_empleado.html" class="nav-item">
+                    <span class="nav-icon">📊</span> Panel de Control
+                </a>
+                <a href="equipos_empleado.html" class="nav-item">
+                    <span class="nav-icon">💻</span> Mis Equipos
+                </a>
+                <a href="historial_empleado.html" class="nav-item">
+                    <span class="nav-icon">📜</span> Mi Historial
+                </a>
+                <a href="reportes_empleado.html" class="nav-item">
+                     <span class="nav-icon">🚀</span> Mi Productividad
+                </a>
+                <a href="configuracion_empleado.html" class="nav-item active">
+                    <span class="nav-icon">⚙️</span> Mi Perfil
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="btn btn-outline btn-full" onclick="logout()">
+                    <span class="nav-icon">🚪</span> Cerrar Sesión
+                </button>
+            </div>
+        </aside>
+
+        <div class="main-content">
+            <header class="header">
+                <button class="mobile-menu-btn" id="mobileMenuBtn"><span></span><span></span><span></span></button>
+                <div class="header-title"><h1>Mi Perfil</h1></div>
+                <div class="header-actions">
+                    <div class="user-menu">
+                        <div class="user-avatar" id="header-avatar">E</div>
+                        <div class="user-info">
+                            <span class="user-name" id="header-username">Empleado</span>
+                            <span class="user-email" id="header-email">empleado@empresa.com</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div id="alert-container-local" style="margin: 1.5rem;"></div>
+
+            <main class="content">
+                <div class="page-header">
+                    <div>
+                        <h1>Mi Perfil y Configuración</h1>
+                        <p>Administra tu cuenta, preferencias y datos de contacto.</p>
+                    </div>
+                </div>
+
+                <div class="config-sections">
+                
+                    <div class="config-card">
+                        <div class="config-header">
+                            <h3>📞 Mis Datos de Contacto</h3>
+                            <p>Actualiza tu número de teléfono.</p>
+                        </div>
+                        <div class="config-content">
+                            <div class="profile-header">
+                                <div class="user-avatar-large" id="profile-avatar">A</div>
+                                <div class="profile-details">
+                                    <h4 id="profile-name">Cargando nombre...</h4>
+                                    <span id="profile-email">Cargando email...</span>
+                                    <span id="profile-role">Técnico</span>
+                                </div>
+                            </div>
+                            <form id="contactInfoForm">
+                                <div class="form-group">
+                                    <label for="employeePhone">Teléfono</label>
+                                    <input type="tel" id="employeePhone" name="telefono" placeholder="Tu número de teléfono">
+                                </div>
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary">Guardar Teléfono</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="config-card">
+                        <div class="config-header">
+                            <h3>🔔 Preferencias de Notificación</h3>
+                            <p>Elige qué notificaciones por email deseas recibir.</p>
+                        </div>
+                        <div class="config-content">
+                            <form id="notificationForm">
+                                <div class="toggle-group">
+                                    <label for="notifyOnAssign">Enviarme un email cuando se me asigne una nueva reparación.</label>
+                                    <label class="switch">
+                                        <input type="checkbox" id="notifyOnAssign" name="notifyOnAssign">
+                                        <span class="slider round"></span>
+                                    </label>
+                                </div>
+                                <div class="toggle-group">
+                                    <label for="notifyOnReport">Enviarme un email si un ticket de soporte es resuelto.</label>
+                                    <label class="switch">
+                                        <input type="checkbox" id="notifyOnReport" name="notifyOnReport">
+                                        <span class="slider round"></span>
+                                    </label>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary">Guardar Preferencias</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="config-card">
+                        <div class="config-header">
+                            <h3>🔐 Cambiar Contraseña</h3>
+                            <p>Actualiza tu contraseña de inicio de sesión.</p>
+                        </div>
+                        <div class="config-content">
+                            <button class="btn btn-primary" onclick="openChangePasswordModal()">
+                                Cambiar mi Contraseña
+                            </button>
+                        </div>
+                    </div>
+                    
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div id="changePasswordModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Cambiar Contraseña</h2>
+                <button class="modal-close" onclick="closeChangePasswordModal()">&times;</button>
+            </div>
+            <form id="changePasswordForm" class="modal-form">
+                <div class="form-group">
+                    <label for="currentPassword">Contraseña Actual</label>
+                    <input type="password" id="currentPassword" name="currentPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="newPassword">Nueva Contraseña</label>
+                    <input type="password" id="newPassword" name="newPassword" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeChangePasswordModal()">Cancelar</button>
+                    <button type="submit" id="btnChangePassword" class="btn btn-primary">Actualizar Contraseña</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <style>
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background-color: var(--color-bg); /* Usa el color de fondo principal */
+            border-radius: 0.5rem;
+        }
+        .user-avatar-large {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--color-btn-primary-bg);
+            color: var(--color-btn-primary-text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            font-weight: 600;
+        }
+        .profile-details h4 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--color-text-header);
+            margin: 0;
+        }
+        .profile-details span {
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+        }
+        .profile-details span#profile-role {
+            font-weight: 500;
+            color: var(--color-text-link);
+        }
+
+        /* Estilos para el Toggle Switch */
+        .toggle-group {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        .toggle-group label {
+            margin: 0;
+            max-width: 80%;
+        }
+        .switch { position: relative; display: inline-block; width: 50px; height: 28px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; }
+        .slider:before { position: absolute; content: ""; height: 20px; width: 20px; left: 4px; bottom: 4px; background-color: white; transition: .4s; }
+        input:checked + .slider { background-color: #3b82f6; }
+        input:checked + .slider:before { transform: translateX(22px); }
+        .slider.round { border-radius: 34px; }
+        .slider.round:before { border-radius: 50%; }
+    </style>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/configuracio_emple.js"></script>
+</body>
+</html>

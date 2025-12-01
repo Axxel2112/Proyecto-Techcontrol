@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Productividad - Sistema de Gestión</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/dashboard_empleado.css"> </head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+    <h1 id="app-title">SisGestEquipos</h1>
+</div>
+            <nav class="sidebar-nav">
+                <a href="dashboard_empleado.html" class="nav-item">
+                    <span class="nav-icon">📊</span> Panel de Control
+                </a>
+                <a href="equipos_empleado.html" class="nav-item">
+                    <span class="nav-icon">💻</span> Mis Equipos
+                </a>
+                <a href="historial_empleado.html" class="nav-item">
+                    <span class="nav-icon">📜</span> Mi Historial
+                </a>
+                <a href="reportes_empleado.html" class="nav-item active">
+                    <span class="nav-icon">🚀</span> Mi Productividad
+                </a>
+                <a href="configuracion_empleado.html" class="nav-item">
+                    <span class="nav-icon">⚙️</span> Mi Perfil
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="btn btn-outline btn-full" onclick="logout()">
+                    <span class="nav-icon">🚪</span> Cerrar Sesión
+                </button>
+            </div>
+        </aside>
+
+        <div class="main-content">
+            <header class="header">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="header-title">
+                    <h1>Mi Productividad</h1>
+                </div>
+                <div class="header-actions">
+                    <div class="user-menu">
+                        <div class="user-avatar">E</div>
+                        <div class="user-info">
+                            <span class="user-name">Empleado</span>
+                            <span class="user-email">empleado@empresa.com</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            
+            <div id="alert-container-local"></div>
+
+            <main class="content">
+                <div class="page-header">
+                    <div>
+                        <h1>Mi Panel de Productividad</h1>
+                        <p>Tus estadísticas de rendimiento y tareas actuales.</p>
+                    </div>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Tareas Asignadas (Activas)</span>
+                            <span class="stat-icon">🔥</span>
+                        </div>
+                        <div class="stat-value" id="stat-asignadas">Cargando...</div>
+                        <div class="stat-description">Equipos que tienes pendientes.</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Reparaciones (Este Mes)</span>
+                            <span class="stat-icon">✅</span>
+                        </div>
+                        <div class="stat-value" id="stat-completadas">Cargando...</div>
+                        <div class="stat-description">Equipos devueltos este mes.</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Tiempo Promedio (Días)</span>
+                            <span class="stat-icon">⏱️</span>
+                        </div>
+                        <div class="stat-value" id="stat-promedio">Cargando...</div>
+                        <div class="stat-description">Promedio por reparación completada.</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Tickets Abiertos (Global)</span>
+                            <span class="stat-icon">⚠️</span>
+                        </div>
+                        <div class="stat-value" id="stat-tickets">Cargando...</div>
+                        <div class="stat-description">Problemas reportados por clientes.</div>
+                    </div>
+                </div>
+                
+                <div class="report-types" style="margin-top: 2rem;">
+                    <div class="report-card">
+                        <div class="report-icon">📄</div>
+                        <div class="report-content">
+                            <h3>Mi Historial de Reparaciones</h3>
+                            <p>Genera un PDF con todas tus reparaciones completadas.</p>
+                            <div class="report-actions">
+                                <button class="btn btn-primary" id="btnGenerarHistorial">
+                                    Descargar PDF
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+    
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/reportes_empleado.js"></script>
+</body>
+</html>

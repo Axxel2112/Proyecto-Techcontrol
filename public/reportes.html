@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportes - Sistema de Gestión de Equipos</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link rel="stylesheet" href="assets/css/reportes.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+           <div class="sidebar-header">
+    <h1 id="app-title">SisGestEquipos</h1>
+</div>
+            
+            <nav class="sidebar-nav" id="admin-sidebar-nav">
+    <a href="dashboard.html" class="nav-item">
+        <span class="nav-icon">📊</span> Panel de Control
+    </a>
+    
+    <a href="equipos.html" class="nav-item">
+        <span class="nav-icon">💻</span> Equipos de Clientes
+    </a>
+    <a href="empleados.html" class="nav-item">
+        <span class="nav-icon">👥</span> Técnicos
+    </a>
+    <a href="asignaciones.html" class="nav-item">
+        <span class="nav-icon">📋</span> Asignaciones (Taller)
+    </a>
+    <a href="tickets.html" class="nav-item">
+        <span class="nav-icon">⚠️</span> Tickets de Soporte
+    </a>
+
+    <a href="activos_internos.html" class="nav-item">
+        <span class="nav-icon">🏢</span> Activos Internos (IT)
+    </a>
+    <a href="asignaciones_internas.html" class="nav-item">
+        <span class="nav-icon">📤</span> Préstamos (IT)
+    </a>
+    <a href="historial.html" class="nav-item">
+        <span class="nav-icon">📜</span> Historial (Taller)
+    </a>
+    <a href="reportes.html" class="nav-item">
+        <span class="nav-icon">📄</span> Reportes
+    </a>
+    <a href="configuracion.html" class="nav-item">
+        <span class="nav-icon">⚙️</span> Configuración
+    </a>
+</nav>
+            
+            <div class="sidebar-footer">
+                <button class="btn btn-outline btn-full" onclick="logout()">
+                    <span class="nav-icon">🚪</span>
+                    Cerrar Sesión
+                </button>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                
+                <div class="header-title">
+                    <h1>Reportes</h1>
+                </div>
+                
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="Buscar..." class="search-input">
+                        <span class="search-icon">🔍</span>
+                    </div>
+                    
+                    <button class="notification-btn">
+                        <span class="notification-icon">🔔</span>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    
+                    <div class="user-menu">
+                        <div class="user-avatar">AD</div>
+                        <div class="user-info">
+                            <span class="user-name">Administrador</span>
+                            <span class="user-email">admin@empresa.com</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Reports Content -->
+            <main class="content">
+                <div class="page-header">
+                    <div>
+                        <h1>Generación de Reportes</h1>
+                        <p>Genera reportes detallados sobre equipos, empleados y asignaciones</p>
+                    </div>
+                </div>
+                
+                <!-- Report Types -->
+                <div class="report-types">
+                    <div class="report-card">
+                        <div class="report-icon">📊</div>
+                        <div class="report-content">
+                            <h3>Reporte de Equipos</h3>
+                            <p>Inventario completo de equipos con estado y ubicación</p>
+                            <div class="report-actions">
+                                <button class="btn btn-primary btn-sm" onclick="generateEquipmentReport('pdf')">PDF</button>
+                                <button class="btn btn-outline btn-sm" onclick="generateEquipmentReportExcel()">Excel</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="report-card">
+                        <div class="report-icon">👥</div>
+                        <div class="report-content">
+                            <h3>Reporte de Empleados</h3>
+                            <p>Lista de empleados con equipos asignados</p>
+                            <div class="report-actions">
+                                <button class="btn btn-primary btn-sm" onclick="generateEmployeeReport('pdf')">PDF</button>
+                                <button class="btn btn-outline btn-sm" onclick="generateEmployeeReport('excel')">Excel</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="report-card">
+                        <div class="report-icon">📋</div>
+                        <div class="report-content">
+                            <h3>Reporte de Asignaciones</h3>
+                            <p>Historial de asignaciones y devoluciones</p>
+                            <div class="report-actions">
+                                <button class="btn btn-primary btn-sm" onclick="generateAssignmentReport('pdf')">PDF</button>
+                                <button class="btn btn-outline btn-sm" onclick="generateAssignmentReport('excel')">Excel</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="report-card">
+                        <div class="report-icon">📈</div>
+                        <div class="report-content">
+                            <h3>Reporte Estadístico</h3>
+                            <p>Análisis estadístico y gráficos de utilización</p>
+                            <div class="report-actions">
+                                <button class="btn btn-primary btn-sm" onclick="generateStatisticalReport('pdf')">PDF</button>
+                                <button class="btn btn-outline btn-sm" onclick="generateStatisticalReport('excel')">Excel</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Custom Report Generator -->
+                <div class="custom-report-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Reporte Personalizado</h3>
+                            <p>Genera un reporte con filtros específicos</p>
+                        </div>
+                        <div class="card-content">
+                            <form id="customReportForm">
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label for="reportType">Tipo de Reporte</label>
+                                        <select id="reportType" name="type">
+                                            <option value="equipment">Equipos</option>
+                                            <option value="employees">Empleados</option>
+                                            <option value="assignments">Asignaciones</option>
+                                            <option value="movements">Movimientos</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="reportFormat">Formato</label>
+                                        <select id="reportFormat" name="format">
+                                            <option value="pdf">PDF</option>
+                                            <option value="excel">Excel</option>
+                                            <option value="csv">CSV</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="dateFrom">Fecha Desde</label>
+                                        <input type="date" id="dateFrom" name="dateFrom">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="dateTo">Fecha Hasta</label>
+                                        <input type="date" id="dateTo" name="dateTo">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary">
+                                        📊 Generar Reporte
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Statistics Dashboard -->
+                <div class="statistics-section">
+                    <h2>Estadísticas del Sistema</h2>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-title">Equipos por Departamento</span>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="departmentChart"></canvas>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-title">Utilización Mensual</span>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="utilizationChart"></canvas>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-title">Estado de Equipos</span>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="statusChart"></canvas>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-title">Tendencia de Asignaciones</span>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="trendChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+   <script src="/socket.io/socket.io.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/reportes.js"></script>
+</body>
+</html>

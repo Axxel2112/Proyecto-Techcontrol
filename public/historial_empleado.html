@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Historial - Sistema de Gestión</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/dashboard_empleado.css">
+    <link rel="stylesheet" href="assets/css/historial_empleado.css">
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+    <h1 id="app-title">SisGestEquipos</h1>
+</div>
+            <nav class="sidebar-nav">
+                <a href="dashboard_empleado.html" class="nav-item">
+                    <span class="nav-icon">📊</span> Panel de Control
+                </a>
+                <a href="equipos_empleado.html" class="nav-item">
+                    <span class="nav-icon">💻</span> Mis Equipos
+                </a>
+                <a href="historial_empleado.html" class="nav-item active">
+                    <span class="nav-icon">📜</span> Mi Historial
+                </a>
+                <a href="reportes_empleado.html" class="nav-item">
+                    <span class="nav-icon">🚀</span> Mi Productividad
+                </a>
+                <a href="configuracion_empleado.html" class="nav-item">
+                    <span class="nav-icon">⚙️</span> Mi Perfil
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="btn btn-outline btn-full" onclick="logout()">
+                    <span class="nav-icon">🚪</span> Cerrar Sesión
+                </button>
+            </div>
+        </aside>
+
+        <div class="main-content">
+            <header class="header">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="header-title">
+                    <h1>Mi Historial</h1>
+                </div>
+                <div class="header-actions">
+                    <div class="user-menu">
+                        <div class="user-avatar">E</div>
+                        <div class="user-info">
+                            <span class="user-name">Empleado</span>
+                            <span class="user-email">empleado@empresa.com</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            
+            <main class="content">
+                <div class="page-header">
+                    <div>
+                        <h1>Mi Historial de Movimientos</h1>
+                        <p>Registro de todos los equipos que has recibido y devuelto.</p>
+                    </div>
+                </div>
+                
+                <div class="filters-section">
+                    <div class="filters-grid">
+                        <select id="typeFilter" class="filter-select">
+                            <option value="">Todos los tipos</option>
+                            <option value="assignment">Asignaciones</option>
+                            <option value="return">Devoluciones</option>
+                            <option value="maintenance">Mantenimiento</option>
+                        </select>
+                        
+                        <input type="text" id="searchInput" class="search-input" placeholder="Buscar por equipo..." style="width: 100%; background: white; border: 1px solid #d1d5db;">
+                        
+                        <button class="btn btn-outline" onclick="clearFilters()">
+                            🗑️ Limpiar Filtros
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="timeline-container">
+                    <div class="timeline" id="historyTimeline">
+                        </div>
+                </div>
+                
+                <div class="pagination" id="pagination">
+                    </div>
+            </main>
+        </div>
+    </div>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/historial_empleado.js"></script>
+</body>
+</html>

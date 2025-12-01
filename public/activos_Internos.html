@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activos Internos - Sistema de Gestión</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link rel="stylesheet" href="assets/css/equipos.css">
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+    <h1 id="app-title">SisGestEquipos</h1>
+</div>
+            
+            <nav class="sidebar-nav" id="admin-sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <span class="nav-icon">📊</span> Panel de Control
+                </a>
+                
+                <a href="equipos.html" class="nav-item">
+                    <span class="nav-icon">💻</span> Equipos de Clientes
+                </a>
+                <a href="empleados.html" class="nav-item">
+                    <span class="nav-icon">👥</span> Técnicos
+                </a>
+                <a href="asignaciones.html" class="nav-item">
+                    <span class="nav-icon">📋</span> Asignaciones (Taller)
+                </a>
+                <a href="tickets.html" class="nav-item">
+                    <span class="nav-icon">⚠️</span> Tickets de Soporte
+                </a>
+
+                <a href="activos_internos.html" class="nav-item active"> <span class="nav-icon">🏢</span> Activos Internos (IT)
+                </a>
+                <a href="asignaciones_internas.html" class="nav-item">
+                    <span class="nav-icon">📤</span> Préstamos (IT)
+                </a>
+
+                <a href="historial.html" class="nav-item">
+                    <span class="nav-icon">📜</span> Historial (Taller)
+                </a>
+                <a href="reportes.html" class="nav-item">
+                    <span class="nav-icon">📄</span> Reportes
+                </a>
+                <a href="configuracion.html" class="nav-item">
+                    <span class="nav-icon">⚙️</span> Configuración
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+
+                <button class="btn btn-outline btn-full" onclick="logout()">
+                    <span class="nav-icon">🚪</span> Cerrar Sesión
+                </button>
+            </div>
+        </aside>
+
+        <div class="main-content">
+            <header class="header">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="header-title">
+                    <h1>Activos Internos (IT)</h1>
+                </div>
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="Buscar activos..." class="search-input" id="searchInput">
+                        <span class="search-icon">🔍</span>
+                    </div>
+                    <button class="notification-btn">
+                        <span class="notification-icon">🔔</span>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <div class="user-menu">
+                        <div class="user-avatar">AD</div>
+                        <div class="user-info">
+                            <span class="user-name">Administrador</span>
+                            <span class="user-email">admin@empresa.com</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            
+            <main class="content">
+                <div class="page-header">
+                    <div>
+                        <h1>Inventario Interno de IT</h1>
+                        <p>Gestiona los equipos propiedad de la empresa (laptops, PCs, etc.)</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="openAddModal()">
+                        ➕ Agregar Activo
+                    </button>
+                </div>
+                
+                <div class="filters-section">
+                    <div class="filters-grid">
+                        <select id="typeFilter" class="filter-select">
+                            <option value="">Todos los tipos</option>
+                            <option value="Laptop">Laptop</option>
+                            <option value="PC">PC</option>
+                            <option value="Monitor">Monitor</option>
+                        </select>
+                        <select id="statusFilter" class="filter-select">
+                            <option value="">Todos los estados</option>
+                            <option value="Disponible">Disponible</option>
+                            <option value="Asignado">Asignado</option>
+                            <option value="En Reparación">En Reparación</option>
+                            <option value="De Baja">De Baja</option>
+                        </select>
+                        <button class="btn btn-outline" id="clearFiltersButton" onclick="clearFilters()">
+                            🗑️ Limpiar Filtros
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table class="data-table" id="dataTable">
+                        <thead>
+                            <tr>
+                                <th>Tipo</th>
+                                <th>Marca / Modelo</th>
+                                <th>N° Serie</th>
+                                <th>Estado</th>
+                                <th>Asignado a</th>
+                                <th>Fecha Compra</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dataTableBody">
+                            </tbody>
+                    </table>
+                </div>
+                
+                <div class="pagination" id="pagination"></div>
+            </main>
+        </div>
+    </div>
+    
+    <div id="dataModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Agregar Activo</h2>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            
+            <form id="dataForm" class="modal-form">
+                <input type="hidden" id="editAssetId" name="id">
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="tipo">Tipo de Activo *</label>
+                        <input type="text" id="tipo" name="tipo" required placeholder="Ej: Laptop">
+                    </div>
+                    <div class="form-group">
+                        <label for="marca">Marca *</label>
+                        <input type="text" id="marca" name="marca" required placeholder="Ej: Dell">
+                    </div>
+                    <div class="form-group">
+                        <label for="modelo">Modelo *</label>
+                        <input type="text" id="modelo" name="modelo" required placeholder="Ej: XPS 15">
+                    </div>
+                    <div class="form-group">
+                        <label for="nro_serie">Número de Serie *</label>
+                        <input type="text" id="nro_serie" name="nro_serie" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="estado">Estado Inicial *</label>
+                        <select id="estado" name="estado" required>
+                            <option value="Disponible">Disponible</option>
+                            <option value="En Reparación">En Reparación</option>
+                            <option value="De Baja">De Baja</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="fecha_compra">Fecha de Compra</label>
+                        <input type="date" id="fecha_compra" name="fecha_compra">
+                    </div>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label for="observaciones">Observaciones</label>
+                    <textarea id="observaciones" name="observaciones" rows="3"></textarea>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Activo</button>
+                </div>
+            </form>
+        </div>
+    </div>
+   <script src="/socket.io/socket.io.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/common.js"></script>  <script src="assets/js/activos_internos.js"></script> </body>
+</html>

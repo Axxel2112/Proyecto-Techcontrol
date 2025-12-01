@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Préstamos (IT) - Sistema de Gestión</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link rel="stylesheet" href="assets/css/asignaciones.css">
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+    <h1 id="app-title">SisGestEquipos</h1>
+</div>
+            <nav class="sidebar-nav" id="admin-sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <span class="nav-icon">📊</span> Panel de Control
+                </a>
+                <a href="equipos.html" class="nav-item">
+                    <span class="nav-icon">💻</span> Equipos de Clientes
+                </a>
+                <a href="empleados.html" class="nav-item">
+                    <span class="nav-icon">👥</span> Técnicos
+                </a>
+                <a href="asignaciones.html" class="nav-item">
+                    <span class="nav-icon">📋</span> Asignaciones (Taller)
+                </a>
+                <a href="tickets.html" class="nav-item">
+                    <span class="nav-icon">⚠️</span> Tickets de Soporte
+                </a>
+                <a href="activos_internos.html" class="nav-item">
+                    <span class="nav-icon">🏢</span> Activos Internos (IT)
+                </a>
+                <a href="asignaciones_internas.html" class="nav-item active"> <span class="nav-icon">📤</span> Préstamos (IT)
+                </a>
+                <a href="historial.html" class="nav-item">
+                    <span class="nav-icon">📜</span> Historial (Taller)
+                </a>
+                <a href="reportes.html" class="nav-item">
+                    <span class="nav-icon">📄</span> Reportes
+                </a>
+                <a href="configuracion.html" class="nav-item">
+                    <span class="nav-icon">⚙️</span> Configuración
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="btn btn-outline btn-full" onclick="logout()">
+                    <span class="nav-icon">🚪</span> Cerrar Sesión
+                </button>
+            </div>
+        </aside>
+
+        <div class="main-content">
+            <header class="header">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="header-title">
+                    <h1>Préstamos de Activos Internos</h1>
+                </div>
+                <div class="header-actions">
+                    <div class="user-menu">
+                        <div class="user-avatar">AD</div>
+                        <div class="user-info">
+                            <span class="user-name">Administrador</span>
+                            <span class="user-email">admin@empresa.com</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            
+            <main class="content">
+                <div class="page-header">
+                    <div>
+                        <h1>Gestión de Préstamos (IT)</h1>
+                        <p>Asigna y registra la devolución de los activos de la empresa a tus empleados.</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="openNewAssignmentModal()">
+                        ➕ Nuevo Préstamo
+                    </button>
+                </div>
+                
+                <div class="filters-section">
+                    <div class="filters-grid">
+                        <select id="statusFilter" class="filter-select">
+                            <option value="">Todos los estados</option>
+                            <option value="Asignado">Asignado</option>
+                            <option value="Devuelto">Devuelto</option>
+                        </select>
+
+                        <select id="employeeFilter" class="filter-select">
+                            <option value="">Todos los empleados</option>
+                        </select>
+
+                        <select id="equipmentTypeFilter" class="filter-select">
+                            <option value="">Todos los tipos</option>
+                            <option value="Laptop">Laptop</option>
+                            <option value="PC">PC</option>
+                            <option value="Monitor">Monitor</option>
+                        </select>
+
+                        <button class="btn btn-outline" id="clearFiltersButton">
+                            🗑️ Limpiar Filtros
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table" id="assignmentTable">
+                        <thead>
+                            <tr>
+                                <th>Activo (Equipo)</th>
+                                <th>Empleado</th>
+                                <th>Fecha Préstamo</th>
+                                <th>Fecha Devolución</th>
+                                <th>Estado</th>
+                                <th>Notas</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="assignmentTableBody">
+                            </tbody>
+                    </table>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div id="newAssignmentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Nuevo Préstamo de Activo</h2>
+                <button class="modal-close" onclick="closeNewAssignmentModal()">&times;</button>
+            </div>
+            <form id="newAssignmentForm" class="modal-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="assignmentEquipment">Activo *</label>
+                        <select id="assignmentEquipment" name="id_activo" required>
+                            <option value="">Seleccionar activo disponible</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="assignmentEmployee">Empleado *</label>
+                        <select id="assignmentEmployee" name="id_empleado" required>
+                            <option value="">Seleccionar empleado</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="assignmentObservations">Notas</label>
+                        <textarea id="assignmentObservations" name="notas" rows="3"
+                            placeholder="Motivo del préstamo, proyecto, etc."></textarea>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeNewAssignmentModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Asignar Activo</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="returnModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Registrar Devolución</h2>
+                <button class="modal-close" onclick="closeReturnModal()">&times;</button>
+            </div>
+            <form id="returnForm" class="modal-form">
+                <div class="form-group">
+                    <label for="returnAssignment">Préstamo Activo *</label>
+                    <select id="returnAssignment" name="id_asignacion_int" required>
+                        <option value="">Seleccionar préstamo a devolver</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="returnCondition">Estado del Activo al devolver *</label>
+                    <select id="returnCondition" name="condition" required>
+                        <option value="">Seleccionar estado</option>
+                        <option value="Disponible">Disponible (Buen estado)</option>
+                        <option value="En Reparación">En Reparación (Dañado)</option>
+                        <option value="De Baja">De Baja (Irreparable)</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeReturnModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Confirmar Devolución</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/common.js"></script>  <script src="assets/js/asignaciones_internas.js"></script> </body>
+</html>
